@@ -1,0 +1,29 @@
+{
+ "add_total_row": 1,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2025-11-09 16:46:39.967585",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letterhead": null,
+ "modified": "2025-11-09 17:29:04.560878",
+ "modified_by": "Administrator",
+ "module": "AirplaneMode",
+ "name": "Revenue by Airline",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Airline",
+ "report_name": "Revenue by Airline",
+ "report_script": "def execute(filters=None):\r\n\r\n    # 1. Fetch all airlines\r\n    airlines = frappe.get_all(\"Airline\", fields=[\"name\"])\r\n\r\n    # 2. Fetch all submitted tickets\r\n    tickets = frappe.get_all(\r\n        \"Airplane Ticket\",\r\n        filters={\"docstatus\": 1},\r\n        fields=[\"airline\", \"total_amount\"]\r\n    )\r\n\r\n    # 3. Prepare revenue map\r\n    revenue_map = {}\r\n    for a in airlines:\r\n        revenue_map[a.name] = 0\r\n\r\n    for t in tickets:\r\n        if t.airline in revenue_map:\r\n            revenue_map[t.airline] = revenue_map[t.airline] + (t.total_amount or 0)\r\n\r\n    # 4. Convert dictionary to table rows\r\n    data = []\r\n    for airline_name, amount in revenue_map.items():\r\n        data.append({\r\n            \"airline\": airline_name,\r\n            \"revenue\": amount\r\n        })\r\n\r\n    # 5. Donut Chart\r\n    chart = {\r\n        \"data\": {\r\n            \"labels\": [d[\"airline\"] for d in data],\r\n            \"datasets\": [\r\n                {\"values\": [d[\"revenue\"] for d in data]}\r\n            ]\r\n        },\r\n        \"type\": \"donut\"\r\n    }\r\n\r\n    # 6. Summary (Total revenue)\r\n    total_revenue = sum(d[\"revenue\"] for d in data)\r\n\r\n    summary = [\r\n        {\r\n            \"label\": \"Total Revenue\",\r\n            \"value\": total_revenue,\r\n            \"indicator\": \"green\"\r\n        }\r\n    ]\r\n\r\n    # 7. Columns\r\n    columns = [\r\n        {\"label\": \"Airline\", \"fieldname\": \"airline\", \"fieldtype\": \"Link\", \"options\": \"Airline\", \"width\": 200},\r\n        {\"label\": \"Revenue\", \"fieldname\": \"revenue\", \"fieldtype\": \"Currency\", \"width\": 150},\r\n    ]\r\n\r\n    return columns, data, None, chart, summary\r\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "timeout": 0
+}

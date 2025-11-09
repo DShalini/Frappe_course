@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Flight Details</title>
+    <style>
+        body { font-family: system-ui, Arial; margin: 24px; }
+        h1 { margin-bottom: 16px; }
+        p { margin: 5px 0; }
+        .button {
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            text-decoration: none;
+            background: #f8f8f8;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    {% set doc = frappe.get_doc("Airplane Flight", frappe.form_dict.name) %}
+
+    <h1>{{ doc.name }}</h1>
+
+    <p><b>Airplane:</b> {{ doc.airplane }}</p>
+    <p><b>Source Airport:</b> {{ doc.source_airport_code }}</p>
+    <p><b>Destination Airport:</b> {{ doc.destination_airport_code }}</p>
+    <p><b>Date of Departure:</b> {{ doc.date_of_departure }}</p>
+    <p><b>Time of Departure:</b> {{ doc.time_of_departure }}</p>
+    <p><b>Duration:</b> {{ doc.duration or "N/A" }}</p>
+
+    <br>
+
+    <!-- ✅ Correct Book Flight Link -->
+    <a href="/book-flight/new?flight={{ doc.name | urlencode }}" class="button">
+        Book Flight
+    </a>
+
+</body>
+</html>

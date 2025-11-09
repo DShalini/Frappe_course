@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Show Me Colors</title>
+    <style>
+      body { display:flex; min-height:100vh; align-items:center; justify-content:center; margin:0; }
+      .box { width: 420px; height: 260px; border: 2px solid #222; }
+    </style>
+  </head>
+  <body>
+    <div class="box"
+         style="background-color: {{ frappe.form_dict.get("color", "black") }};">
+    </div>
+  </body>
+</html>

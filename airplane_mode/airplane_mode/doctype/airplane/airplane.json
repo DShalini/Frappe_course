@@ -1,0 +1,25 @@
+{
+  "doctype": "DocType",
+  "name": "Airplane",
+  "module": "Airplane Mode",
+  "custom": 0,
+  "fields": [
+    {
+      "fieldname": "airplane_name",
+      "fieldtype": "Data",
+      "label": "Airplane Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "airplane_model",
+      "fieldtype": "Data",
+      "label": "Model"
+    },
+    {
+      "fieldname": "airline",
+      "fieldtype": "Link",
+      "label": "Airline",
+      "options": "Airline"
+    }
+  ]
+}

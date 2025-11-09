@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Flights</title>
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; }
+    h1 { margin: 0 0 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #eee; text-align: left; }
+    a.button { padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>All Flights</h1>
+
+  {% set flights = frappe.get_all(
+    "Airplane Flight",
+    fields=["name","airplane","source_airport_code","destination_airport_code",
+            "date_of_departure","time_of_departure"],
+    order_by="modified desc"
+  ) %}
+
+  {% if not flights %}
+    <p>No flights yet.</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr>
+        <th>Flight</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in flights %}
+      <tr>
+        <td>{{ d.name }}</td>
+        <td>{{ d.source_airport_code }}</td>
+        <td>{{ d.destination_airport_code }}</td>
+        <td>{{ d.date_of_departure }}</td>
+        <td>{{ d.time_of_departure }}</td>
+        <td>
+          <!-- VIEW PAGE -->
+          <a class="button" href="/flight?name={{ d.name }}">View</a>
+
+          <!-- ✅ FIXED BOOK FLIGHT BUTTON -->
+          <!-- Always use /book-flight/new?flight=<flightname> -->
+          <a class="button" href="/book-flight/new?flight={{ d.name | urlencode }}">
+            Book Flight
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</body>
+</html>
